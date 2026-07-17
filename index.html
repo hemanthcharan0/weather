@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fieldglass — Weather &amp; Packing Log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="shell">
+
+    <!-- ===== Header / logbook entry bar ===== -->
+    <header class="masthead">
+      <div class="masthead__title">
+        <span class="masthead__mark">⛅</span>
+        <div>
+          <h1>Fieldglass</h1>
+          <p class="masthead__sub">Weather &amp; packing log</p>
+        </div>
+      </div>
+
+      <form class="searchbar" id="searchForm" autocomplete="off">
+        <input
+          type="text"
+          id="cityInput"
+          class="searchbar__input"
+          placeholder="Enter a city — e.g. Phagwara"
+          aria-label="City name"
+        />
+        <button type="button" id="geoBtn" class="searchbar__geo" title="Use my location" aria-label="Use my location">📍</button>
+        <button type="submit" id="searchBtn" class="searchbar__submit">
+          <span class="btn-label">Log it</span>
+          <span class="btn-spinner" hidden></span>
+        </button>
+      </form>
+
+      <div class="searchbar__row2">
+        <div class="unit-toggle" id="unitToggle" role="group" aria-label="Temperature unit">
+          <button type="button" class="unit-toggle__btn is-active" data-unit="C">°C</button>
+          <button type="button" class="unit-toggle__btn" data-unit="F">°F</button>
+        </div>
+        <div class="history" id="history" aria-label="Recent searches"></div>
+      </div>
+    </header>
+
+    <!-- ===== Error banner ===== -->
+    <div class="banner banner--error" id="errorBanner" hidden></div>
+
+    <!-- ===== Empty state ===== -->
+    <div class="empty-state" id="emptyState">
+      <div class="empty-state__dial"></div>
+      <p>No entry logged yet.</p>
+      <p class="empty-state__hint">Search a city, or press 📍 to use your current location.</p>
+    </div>
+
+    <!-- ===== Main dashboard ===== -->
+    <main class="dashboard" id="dashboard" hidden>
+
+      <!-- Current weather hero -->
+      <section class="card card--hero" id="heroCard" aria-live="polite">
+        <div class="card__eyebrow">Current reading</div>
+        <div class="hero__top">
+          <div>
+            <h2 class="hero__city" id="heroCity">—</h2>
+            <p class="hero__condition" id="heroCondition">—</p>
+          </div>
+          <div class="dial" id="tempDial">
+            <svg viewBox="0 0 120 120" class="dial__svg">
+              <circle cx="60" cy="60" r="52" class="dial__track" />
+              <circle cx="60" cy="60" r="52" class="dial__fill" id="dialFill" />
+            </svg>
+            <div class="dial__center">
+              <span class="dial__temp" id="heroTemp">—</span>
+              <span class="dial__unit" id="heroUnit">°C</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero__stats">
+          <div class="stat">
+            <span class="stat__label">Humidity</span>
+            <span class="stat__value" id="heroHumidity">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">Wind</span>
+            <span class="stat__value" id="heroWind">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">Feels like</span>
+            <span class="stat__value" id="heroFeels">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Packing recommendations -->
+      <section class="card card--packing" id="packingCard">
+        <div class="card__eyebrow">Packing list</div>
+        <p class="packing__summary" id="packingSummary">—</p>
+        <ul class="packing__list" id="packingList"></ul>
+      </section>
+
+      <!-- 3-day forecast -->
+      <section class="card card--forecast">
+        <div class="card__eyebrow">Extended forecast</div>
+        <div class="forecast__row" id="forecastRow"></div>
+      </section>
+
+    </main>
+
+    <!-- ===== Loading skeleton ===== -->
+    <div class="skeleton" id="skeleton" hidden>
+      <div class="skeleton__hero"></div>
+      <div class="skeleton__packing"></div>
+      <div class="skeleton__forecast"></div>
+    </div>
+
+    <footer class="foot">
+      <p>Data via OpenWeatherMap</p>
+    </footer>
+
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
